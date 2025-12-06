@@ -1,0 +1,11 @@
+{
+  "name": "AoC Node 20",
+  "image": "node:20",
+  "workspaceFolder": "/workspace",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind",
+    "source=workspace_node_modules,target=/workspace/node_modules,type=volume"
+  ],
+  "postCreateCommand": "npm install --include=dev",
+  "remoteUser": "node"
+}
