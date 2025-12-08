@@ -3,7 +3,9 @@
   "type": "commonjs",
   "scripts": {
     "d01": "ts-node 01/solution.ts",
-    "d02": "ts-node 02/solution.ts"
+    "d02": "ts-node 02/solution.ts",
+    "d03": "ts-node 03/solution.ts"
+
 
   },
   "devDependencies": {

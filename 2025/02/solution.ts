@@ -49,7 +49,7 @@ const part2 = (): bigint => {
 		const [startS, endS] = line.split('-');
 		const start = BigInt(startS);
 		const end = BigInt(endS);
-		const maxDigits =  endS.length;
+		const maxDigits = endS.length;
 
 		function checkInvalid(opt: bigint): bigint {
 			if (opt >= start && opt <= end) {
@@ -62,7 +62,7 @@ const part2 = (): bigint => {
 		for (let repetition = 2; repetition <= maxDigits; repetition++) {
 
 			const maxRootLength = Math.floor(maxDigits / repetition);
-            if (maxRootLength < 1) continue;
+			if (maxRootLength < 1) continue;
 
 			for (let rootLen = 1; rootLen <= maxRootLength; rootLen++) {
 				// roots go from 10^(rootLen-1) to 10^rootLen - 1
