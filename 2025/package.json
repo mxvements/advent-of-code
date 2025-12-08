@@ -2,7 +2,9 @@
   "name": "aoc",
   "type": "commonjs",
   "scripts": {
-    "d01": "ts-node 01/solution.ts"
+    "d01": "ts-node 01/solution.ts",
+    "d02": "ts-node 02/solution.ts"
+
   },
   "devDependencies": {
     "typescript": "^5.3.0",
