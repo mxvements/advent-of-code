@@ -3,44 +3,25 @@ import { readInput } from "../utils/utils";
 /* -------------------------------------------------------------------------- */
 
 const part1 = () => {
-	const input = readInput("03/test.txt").split('\n');
+	const input = readInput("03/input.txt").split('\n');
 	//each line is a bank of batteries, we need 2 bateries -> 2 nbr in each line
 	//find the largest possible joltage each bank can produce
-
+	let result: number[] = [];
 	input.forEach(bank => {
-		const nbrs = [9, 8, 7, 6, 5, 4, 3, 2, 1]
-		//first
-		let idx = nbrs.map(n => bank.search(n.toString()))
-		console.log(idx)
-		let firstDigit = 0;
-		let firstDigitIdx = bank.length;
-		nbrs.forEach((n, i) => {
-			if (idx[i] == -1) return; //it is not on the string
-			if (idx[i] > firstDigitIdx) return;
-			if (n > firstDigit){
-				firstDigit = n;
-				firstDigitIdx = idx[i];
+		let firstDigit = -1;
+		let best = -1;
+		for (const ch of bank) {
+			const d = Number(ch);
+			if (firstDigit !== -1) {
+				const newBest = firstDigit * 10 + d;
+				best = Math.max(best, newBest)
 			}
-		})
-		console.log("first digit", firstDigit);
-
-		//second
-		idx = nbrs.map(n => bank.substring(firstDigitIdx + 1).search(n.toString()))
-		// console.log(idx);
-		let secondDigit = 0;
-		let secondDigitIdx = bank.length;
-		nbrs.forEach((n, i) => {
-			if (idx[i] == -1) return; //it is not on the string
-			if (idx[i] > secondDigitIdx) return;
-			if (n > secondDigit){
-				secondDigit = n;
-				secondDigitIdx = idx[i];
-			}
-		})
-		console.log("sec digit", secondDigit);
-		console.log();
-
+			firstDigit = Math.max(firstDigit, d)
+		}
+		result.push(best);
 	})
+	console.log(result)
+	return result.reduce((prev, current) => prev + current, 0)
 
 }
 /* -------------------------------------------------------------------------- */
