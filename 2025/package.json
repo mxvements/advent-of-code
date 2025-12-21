@@ -4,9 +4,8 @@
   "scripts": {
     "d01": "ts-node 01/solution.ts",
     "d02": "ts-node 02/solution.ts",
-    "d03": "ts-node 03/solution.ts"
-
-
+    "d03": "ts-node 03/solution.ts",
+    "d04": "ts-node 04/solution.ts"
   },
   "devDependencies": {
     "typescript": "^5.3.0",
