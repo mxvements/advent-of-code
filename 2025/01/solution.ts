@@ -3,7 +3,7 @@ import { readInput } from "../utils/utils";
 /* -------------------------------------------------------------------------- */
 
 function part1(): number {
-	const input = readInput("01/input.txt").split('\n');
+	const input = readInput("01/input.txt").split("\n");
 	let dial = 50; //start point
 	const dialClick = 100;
 	let afterRotation = 0;
