@@ -60,7 +60,12 @@ def main():
         if all(d == side/2 for d in dist_to_corners):
             print(f"interior node - solution: {a}")
         # print(a, dist_to_corners)
-
+    filtered = {
+        key: value
+        for key, value in graph.items()
+        if key in ('1', '2', '3', '2026')
+    }
+    print(f"{filtered }")
 
 if __name__ == "__main__":
     main()
