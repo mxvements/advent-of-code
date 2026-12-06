@@ -43,7 +43,7 @@ def main():
     different_nbrs = set()
     tr = transitions()
     level = [0] # starting point list
-    
+
     for _i in range(0,3):
         level = [t(n) for n in level for t in tr]
         different_nbrs.update(level)
