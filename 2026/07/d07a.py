@@ -66,8 +66,20 @@ def main():
     instructions = read_input("./d07.txt")
     parsed_rules = rules(instructions)
     cache = {}
+    unresolved = {}
     shovel_coords = resolver("SHOVEL", parsed_rules, cache)
     print(shovel_coords)
+
+    for name in parsed_rules:
+        try:
+            resolver(name, parsed_rules, cache)
+        except KeyError as error:
+            unresolved[name] = error.args[0]
+
+    print(unresolved)
+    
+    "SEE GAUSSIAN ELIMINATION FOR PART B"
+    
 
 
 if __name__ == "__main__":
